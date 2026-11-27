@@ -1,0 +1,218 @@
+.synopsis p,
+.thanks p {
+  margin: 0 0 0.72em;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: clamp(0.78rem, 2.05cqh, 1.02rem);
+  line-height: 1.48;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.synopsis p:first-of-type::first-letter {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  float: left;
+  font-size: 3.15em;
+  line-height: 0.78;
+  padding: 0.06em 0.08em 0 0;
+  color: #183d30;
+  font-weight: 600;
+}
+
+.synopsis em,
+.thanks em {
+  font-style: italic;
+  color: #183d30;
+}
+
+.thanks {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.thanks p {
+  font-size: clamp(0.68rem, 1.72cqh, 0.86rem);
+  line-height: 1.34;
+  margin-bottom: 0.32em;
+}
+
+.emphasis {
+  font-weight: 600;
+  color: #183d30;
+}
+
+.thanks blockquote {
+  margin: 0.35rem 0 0;
+  padding: 0 0.2rem;
+  text-align: center;
+}
+
+.thanks blockquote p {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.98rem, 2.35cqh, 1.22rem);
+  line-height: 1.28;
+  color: #183d30;
+  margin: 0;
+}
+
+.thanks cite {
+  display: block;
+  margin-top: 0.45rem;
+  font-family: Outfit, sans-serif;
+  font-style: normal;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a77d32;
+}
+
+.program {
+  list-style: none;
+  margin: 0;
+  padding: 0.15rem 0 0;
+  columns: 2;
+  column-gap: 1rem;
+}
+
+.program li {
+  break-inside: avoid;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0 0 0.42rem;
+  padding-bottom: 0.32rem;
+  border-bottom: 1px solid rgba(167, 125, 50, 0.18);
+}
+
+.program span {
+  flex: none;
+  width: 1.7rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(0.95rem, 2.3cqh, 1.15rem);
+  color: #a77d32;
+  font-variant-numeric: tabular-nums;
+}
+
+.program strong {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(0.68rem, 1.72cqh, 0.86rem);
+  line-height: 1.25;
+  color: #241c16;
+}
+
+.team {
+  margin: 0;
+  text-align: center;
+}
+
+.team div + div {
+  margin-top: 0.72rem;
+}
+
+.team dt {
+  margin: 0;
+  font-family: Outfit, sans-serif;
+  font-size: clamp(0.58rem, 1.45cqh, 0.7rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a77d32;
+  line-height: 1.35;
+}
+
+.team dd {
+  margin: 0.08rem 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.02rem, 2.5cqh, 1.35rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #183d30;
+}
+
+.dense {
+  font-family: "Source Serif 4", Georgia, serif !important;
+  font-size: clamp(0.68rem, 1.7cqh, 0.84rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  color: #241c16 !important;
+  max-width: 46ch;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.closing {
+  margin: 0;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.closing img {
+  width: 100%;
+  max-height: 52cqh;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  user-select: none;
+  border: 1px solid rgba(167, 125, 50, 0.35);
+}
+
+.closing figcaption {
+  margin: auto 0 0.2rem;
+  max-width: 16em;
+  text-align: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.65rem, 5.4cqh, 2.35rem);
+  line-height: 1.18;
+  color: #183d30;
+}
+
+@container (max-height: 540px) {
+  .thanks p {
+    font-size: 0.66rem;
+    line-height: 1.28;
+    margin-bottom: 0.2em;
+  }
+
+  .thanks blockquote {
+    margin-top: 0.2rem;
+  }
+
+  .thanks blockquote p {
+    font-size: 0.92rem;
+    line-height: 1.2;
+  }
+
+  .program li {
+    margin-bottom: 0.2rem;
+    padding-bottom: 0.14rem;
+  }
+
+  .program strong {
+    font-size: 0.64rem;
+  }
+
+  .team div + div {
+    margin-top: 0.32rem;
+  }
+
+  .team dt {
+    font-size: 0.54rem;
+  }
+
+  .team dd {
+    font-size: 0.98rem;
+    line-height: 1.08;
+  }
+
+  .dense {
+    font-size: 0.64rem !important;
+    line-height: 1.28 !important;
+  }
+}

@@ -1,0 +1,90 @@
+.sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 6.2% 6.4% 4.6%;
+  box-sizing: border-box;
+  color: #241c16;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 252, 246, 0.7), transparent 46%),
+    linear-gradient(180deg, #fbf6ec 0%, #f3e7d2 100%);
+  container-type: size;
+}
+
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: 3.1%;
+  border: 1px solid rgba(167, 125, 50, 0.38);
+  pointer-events: none;
+}
+
+.header {
+  flex: none;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.header h2 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.35rem, 6.6cqw, 2.15rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #183d30;
+  line-height: 0.95;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 0.55rem 0 0.15rem;
+}
+
+.ornament span {
+  width: min(72px, 16cqw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(167, 125, 50, 0.85), transparent);
+}
+
+.body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.35rem 0.15rem 0.2rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(167, 125, 50, 0.55) transparent;
+}
+
+.body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.body::-webkit-scrollbar-thumb {
+  background: rgba(167, 125, 50, 0.5);
+  border-radius: 99px;
+}
+
+.folio {
+  flex: none;
+  margin: 0.35rem 0 0;
+  text-align: center;
+  font-family: Outfit, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: #a77d32;
+  position: relative;
+  z-index: 1;
+}
+
+.program .header h2 {
+  font-size: clamp(1.15rem, 5.4cqw, 1.85rem);
+  letter-spacing: 0.12em;
+}

@@ -1,0 +1,159 @@
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 55% 45% at 78% 18%, rgba(255, 196, 120, 0.38), transparent 62%),
+    radial-gradient(ellipse 40% 36% at 18% 80%, rgba(28, 64, 112, 0.45), transparent 70%),
+    linear-gradient(115deg, #07111c 0%, #10243d 38%, #1a4464 62%, #8a5a3a 100%);
+}
+
+.sun {
+  position: absolute;
+  top: 6%;
+  right: 10%;
+  width: min(280px, 34vw);
+  height: min(280px, 34vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 228, 176, 0.85) 0%, rgba(255, 176, 92, 0.28) 38%, transparent 70%);
+  filter: blur(2px);
+}
+
+.rainbow {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  width: min(1100px, 130vw);
+  transform: translateX(-50%);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  height: 70px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  filter: blur(2px);
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloudA {
+  width: 220px;
+  top: 16%;
+  left: 8%;
+  animation: drift 48s linear infinite;
+}
+
+.cloudA::before {
+  width: 90px;
+  height: 90px;
+  top: -40px;
+  left: 30px;
+}
+
+.cloudA::after {
+  width: 120px;
+  height: 100px;
+  top: -46px;
+  left: 84px;
+}
+
+.cloudB {
+  width: 180px;
+  top: 28%;
+  right: 6%;
+  opacity: 0.7;
+  animation: drift 62s linear infinite reverse;
+}
+
+.cloudB::before {
+  width: 70px;
+  height: 70px;
+  top: -28px;
+  left: 24px;
+}
+
+.cloudB::after {
+  width: 96px;
+  height: 80px;
+  top: -34px;
+  left: 70px;
+}
+
+.motes span,
+.rain span {
+  position: absolute;
+  display: block;
+}
+
+.motes span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 236, 206, 0.75);
+  left: calc(4% + (var(--i) * 6.6%));
+  top: calc(10% + (var(--i) * 4.2%));
+  opacity: 0.35;
+  animation: float 11s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.7s);
+}
+
+.rain {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
+  overflow: hidden;
+  opacity: 0.35;
+}
+
+.rain span {
+  top: -10%;
+  left: calc(var(--i) * 8%);
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(rgba(255, 255, 255, 0), rgba(214, 228, 244, 0.85));
+  animation: fall calc(1.6s + (var(--i) * 0.08s)) linear infinite;
+  animation-delay: calc(var(--i) * -0.28s);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.38) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18), transparent 18%, transparent 78%, rgba(0, 0, 0, 0.28));
+  pointer-events: none;
+}
+
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(36px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); opacity: 0.2; }
+  50% { transform: translateY(-16px); opacity: 0.7; }
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh); }
+  to { transform: translateY(110vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloudA,
+  .cloudB,
+  .motes span,
+  .rain span {
+    animation: none;
+  }
+}

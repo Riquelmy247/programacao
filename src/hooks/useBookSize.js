@@ -15,14 +15,14 @@ function measure() {
   const maxPageW = portrait ? Math.min(maxSpread, 520) : Math.min(maxSpread / 2, 500);
 
   let width = maxPageW;
-  let height = width * RATIO;
-  if (height > maxH) {
+  let height = portrait ? maxH : width * RATIO;
+  if (!portrait && height > maxH) {
     height = maxH;
     width = height / RATIO;
   }
 
   width = Math.max(220, Math.round(width));
-  height = Math.max(320, Math.round(width * RATIO));
+  height = Math.max(360, Math.round(height));
 
   return { width, height, portrait };
 }

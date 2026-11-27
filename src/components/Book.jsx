@@ -37,7 +37,10 @@ export const Book = forwardRef(function Book({ size, onChange, onInteract }, ref
     index: 0,
     orientation: size.portrait ? 'portrait' : 'landscape',
     total: 6,
+    closed: false,
   });
+  const closedRef = useRef(false);
+  const closeAfterRef = useRef(false);
   const [ready, setReady] = useState(false);
   const [motion, setMotion] = useState(false);
 
@@ -61,11 +64,13 @@ export const Book = forwardRef(function Book({ size, onChange, onInteract }, ref
     mount.className = 'book-mount';
     frame.insertBefore(mount, frame.firstChild);
 
-    const publish = (index, orientation, total) => {
+    const publish = (index, orientation, total, closed = closedRef.current) => {
+      closedRef.current = closed;
       const next = {
         index,
         orientation,
         total,
+        closed,
       };
       setView(next);
       onChangeRef.current?.(next);
@@ -129,7 +134,9 @@ export const Book = forwardRef(function Book({ size, onChange, onInteract }, ref
     flip.on('flip', (event) => {
       if (disposed) return;
       const index = event.data;
-      publish(index, flip.getOrientation(), flip.getPageCount());
+      const shouldClose = closeAfterRef.current && index >= flip.getPageCount() - 1;
+      closeAfterRef.current = false;
+      publish(index, flip.getOrientation(), flip.getPageCount(), shouldClose);
       lockRef.current = false;
       if (index > 0) onInteractRef.current?.();
     });
@@ -151,18 +158,39 @@ export const Book = forwardRef(function Book({ size, onChange, onInteract }, ref
     };
   }, [size.width, size.height, size.portrait]);
 
+  const report = (index, orientation, total, closed) => {
+    closedRef.current = closed;
+    const next = { index, orientation, total, closed };
+    setView(next);
+    onChangeRef.current?.(next);
+  };
+
   const go = (direction) => {
     const flip = flipRef.current;
     if (!flip || lockRef.current) return;
     const total = flip.getPageCount();
     const index = flip.getCurrentPageIndex();
     const orientation = flip.getOrientation();
+
+    if (closedRef.current) {
+      if (direction === 'next' || direction === 'last') return;
+      report(index, orientation, total, false);
+      if (direction === 'prev') return;
+    }
+
+    if ((direction === 'next' || direction === 'last') && index >= total - 1) {
+      report(index, orientation, total, true);
+      onInteractRef.current?.();
+      return;
+    }
+
     const target = step(direction, index, total, orientation);
     if (target === index) return;
+    if (direction === 'last') closeAfterRef.current = true;
 
     lockRef.current = true;
     onInteractRef.current?.();
-    setView((current) => ({ ...current, index: target, orientation, total }));
+    setView((current) => ({ ...current, index: target, orientation, total, closed: false }));
     window.setTimeout(() => {
       lockRef.current = false;
     }, 1100);
@@ -189,13 +217,13 @@ export const Book = forwardRef(function Book({ size, onChange, onInteract }, ref
         : 0
     : 0;
 
-  const canPrev = view.index > 0;
-  const canNext = view.index < view.total - 1;
+  const canPrev = view.closed || view.index > 0;
+  const canNext = !view.closed;
 
   return (
     <div className={styles.stage}>
       <div
-        className={`${styles.shift} ${motion ? styles.motion : ''}`}
+        className={`${styles.shift} ${motion ? styles.motion : ''} ${view.closed ? styles.concealed : ''}`}
         style={{ transform: `translateX(${shift}px)` }}
       >
         <div
@@ -228,6 +256,22 @@ export const Book = forwardRef(function Book({ size, onChange, onInteract }, ref
           onClick={() => go('next')}
         />
       </div>
+
+      {view.closed && (
+        <div className={styles.closedSlot} style={{ width: size.width, height: size.height }}>
+          <div className={styles.shadow} aria-hidden="true" />
+          <div className={styles.closedDoor}>
+            <BookCover />
+          </div>
+          <button
+            type="button"
+            className={`${styles.hotspot} ${styles.hotspotPrev}`}
+            aria-label="Voltar à última página"
+            tabIndex={-1}
+            onClick={() => go('prev')}
+          />
+        </div>
+      )}
 
       <div ref={sourceRef} className={styles.source} aria-hidden="true">
         <div className={`${styles.page} ${styles.hard}`} data-density="hard">

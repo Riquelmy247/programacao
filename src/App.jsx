@@ -7,6 +7,7 @@ import { pageNames } from './data/content.js';
 import { useBookSize } from './hooks/useBookSize.js';
 
 function describe(page) {
+  if (page.closed) return 'Livro fechado.';
   const { index, orientation, total } = page;
   const name = pageNames[index] || 'Página';
   if (orientation === 'landscape' && index > 0 && index < total - 1) {
@@ -24,6 +25,7 @@ export default function App() {
     index: 0,
     orientation: size.portrait ? 'portrait' : 'landscape',
     total: 6,
+    closed: false,
   });
 
   useEffect(() => {
@@ -51,7 +53,7 @@ export default function App() {
   const seen = page.orientation === 'landscape' && page.index > 0 && page.index < page.total - 1
     ? Math.min(page.total, page.index + 2)
     : page.index + 1;
-  const progress = (seen / page.total) * 100;
+  const progress = page.closed ? 100 : (seen / page.total) * 100;
 
   return (
     <div className="app">
@@ -72,6 +74,7 @@ export default function App() {
               index={page.index}
               total={page.total}
               orientation={page.orientation}
+              closed={page.closed}
               onFirst={() => bookRef.current?.first()}
               onPrev={() => bookRef.current?.prev()}
               onNext={() => bookRef.current?.next()}
@@ -80,7 +83,7 @@ export default function App() {
           ) : (
             <div className="intro">
               <button type="button" className="intro-open" onClick={() => bookRef.current?.next()}>
-                Abrir o programa
+                Abrir a Programação
               </button>
               <p>Folheie para descobrir a história</p>
             </div>

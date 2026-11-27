@@ -14,6 +14,33 @@
   transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
+.concealed {
+  visibility: hidden;
+}
+
+.closedSlot {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  perspective: 1800px;
+}
+
+.closedDoor {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  animation: book-shut 0.95s cubic-bezier(0.22, 0.61, 0.36, 1);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.38);
+  backface-visibility: hidden;
+}
+
+@keyframes book-shut {
+  from { transform: rotateY(-96deg); }
+  to { transform: rotateY(0deg); }
+}
+
 .shadow {
   position: absolute;
   left: 0;
@@ -101,7 +128,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .motion,
-  .frame {
+  .frame,
+  .closedDoor {
     transition: none;
+    animation: none;
   }
 }

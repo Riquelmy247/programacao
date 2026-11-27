@@ -1,6 +1,6 @@
 import styles from './PageNavigation.module.css';
 
-export function PageNavigation({ index, total, orientation, onFirst, onPrev, onNext, onLast }) {
+export function PageNavigation({ index, total, orientation, closed, onFirst, onPrev, onNext, onLast }) {
   const single = orientation !== 'landscape' || index === 0 || index >= total - 1;
   const from = index + 1;
   const to = single ? from : Math.min(total, index + 2);
@@ -8,20 +8,20 @@ export function PageNavigation({ index, total, orientation, onFirst, onPrev, onN
 
   return (
     <nav className={styles.nav} aria-label="Navegação do programa">
-      <button type="button" onClick={onFirst} disabled={index === 0}>
+      <button type="button" onClick={onFirst} disabled={index === 0 && !closed}>
         Capa
       </button>
-      <button type="button" onClick={onPrev} disabled={index === 0} aria-label="Página anterior">
+      <button type="button" onClick={onPrev} disabled={index === 0 && !closed} aria-label="Página anterior">
         <Chevron direction="left" />
       </button>
       <p className={styles.count} aria-live="polite">
         <span>{label}</span>
         <small>/ {total}</small>
       </p>
-      <button type="button" onClick={onNext} disabled={index >= total - 1} aria-label="Próxima página">
+      <button type="button" onClick={onNext} disabled={closed} aria-label={index >= total - 1 ? 'Fechar o livro' : 'Próxima página'}>
         <Chevron direction="right" />
       </button>
-      <button type="button" onClick={onLast} disabled={index >= total - 1}>
+      <button type="button" onClick={onLast} disabled={closed}>
         Fim
       </button>
     </nav>

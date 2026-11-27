@@ -1,8 +1,14 @@
+.synopsis {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.7rem, 1.55cqh, 1.15rem);
+}
+
 .synopsis p,
 .thanks p {
-  margin: 0 0 0.72em;
+  margin: 0;
   font-family: "Source Serif 4", Georgia, serif;
-  font-size: clamp(0.78rem, 2.05cqh, 1.02rem);
+  font-size: clamp(1.05rem, 2.85cqh, 1.36rem);
   line-height: 1.48;
   font-weight: 400;
   text-wrap: pretty;
@@ -27,13 +33,13 @@
 .thanks {
   display: flex;
   flex-direction: column;
-  min-height: 100%;
+  justify-content: space-between;
+  height: 100%;
 }
 
 .thanks p {
-  font-size: clamp(0.68rem, 1.72cqh, 0.86rem);
+  font-size: clamp(0.78rem, 1.85cqh, 0.98rem);
   line-height: 1.34;
-  margin-bottom: 0.32em;
 }
 
 .emphasis {
@@ -42,7 +48,7 @@
 }
 
 .thanks blockquote {
-  margin: 0.35rem 0 0;
+  margin: 0;
   padding: 0 0.2rem;
   text-align: center;
 }
@@ -68,20 +74,29 @@
 }
 
 .program {
-  list-style: none;
+  height: 100%;
   margin: 0;
-  padding: 0.15rem 0 0;
-  columns: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   column-gap: 1rem;
 }
 
-.program li {
-  break-inside: avoid;
+.program ol {
+  list-style: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0.1rem 0 0;
   display: flex;
-  align-items: baseline;
-  gap: 0.45rem;
-  margin: 0 0 0.42rem;
-  padding-bottom: 0.32rem;
+  flex-direction: column;
+}
+
+.program li {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding-bottom: 0.12rem;
   border-bottom: 1px solid rgba(167, 125, 50, 0.18);
 }
 
@@ -90,7 +105,7 @@
   width: 1.7rem;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 600;
-  font-size: clamp(0.95rem, 2.3cqh, 1.15rem);
+  font-size: clamp(0.95rem, 2.4cqh, 1.25rem);
   color: #a77d32;
   font-variant-numeric: tabular-nums;
 }
@@ -98,18 +113,18 @@
 .program strong {
   font-family: "Source Serif 4", Georgia, serif;
   font-weight: 400;
-  font-size: clamp(0.68rem, 1.72cqh, 0.86rem);
-  line-height: 1.25;
+  font-size: clamp(0.86rem, 2.15cqh, 1.08rem);
+  line-height: 1.2;
   color: #241c16;
 }
 
 .team {
+  height: 100%;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   text-align: center;
-}
-
-.team div + div {
-  margin-top: 0.72rem;
 }
 
 .team dt {
@@ -126,10 +141,43 @@
 .team dd {
   margin: 0.08rem 0 0;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.02rem, 2.5cqh, 1.35rem);
+  font-size: clamp(1.08rem, 2.75cqh, 1.55rem);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.12;
   color: #183d30;
+}
+
+@container (min-width: 420px) {
+  .synopsis {
+    gap: clamp(0.8rem, 1.7cqh, 1.2rem);
+  }
+
+  .synopsis p {
+    font-size: clamp(1.08rem, 2.85cqh, 1.32rem);
+    line-height: 1.46;
+  }
+
+  .program strong {
+    font-size: clamp(0.98rem, 2.45cqh, 1.22rem);
+  }
+
+  .program span {
+    font-size: clamp(1.05rem, 2.6cqh, 1.35rem);
+  }
+
+  .team dd {
+    font-size: clamp(1.2rem, 3.05cqh, 1.7rem);
+  }
+}
+
+@container (min-height: 760px) {
+  .thanks p {
+    font-size: clamp(0.84rem, 1.72cqh, 1.02rem);
+  }
+
+  .thanks blockquote p {
+    font-size: clamp(1.05rem, 2.15cqh, 1.35rem);
+  }
 }
 
 .dense {
@@ -144,8 +192,8 @@
 }
 
 .closing {
+  height: 100%;
   margin: 0;
-  min-height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -154,6 +202,7 @@
 .closing img {
   width: 100%;
   max-height: 52cqh;
+  margin: auto 0;
   object-fit: contain;
   object-position: center;
   display: block;
@@ -162,7 +211,7 @@
 }
 
 .closing figcaption {
-  margin: auto 0 0.2rem;
+  margin: 0 0 0.2rem;
   max-width: 16em;
   text-align: center;
   font-family: "Cormorant Garamond", Georgia, serif;
@@ -173,46 +222,104 @@
   color: #183d30;
 }
 
-@container (max-height: 540px) {
-  .thanks p {
-    font-size: 0.66rem;
-    line-height: 1.28;
-    margin-bottom: 0.2em;
+@container (max-width: 400px) {
+  .synopsis {
+    gap: clamp(0.55rem, 1.35cqh, 0.9rem);
   }
 
-  .thanks blockquote {
-    margin-top: 0.2rem;
+  .synopsis p {
+    font-size: clamp(1rem, 2.62cqh, 1.18rem);
+    line-height: 1.38;
+  }
+
+  .thanks p {
+    font-size: clamp(0.7rem, 1.72cqh, 0.86rem);
+    line-height: 1.26;
   }
 
   .thanks blockquote p {
-    font-size: 0.92rem;
+    font-size: clamp(0.9rem, 2.1cqh, 1.12rem);
     line-height: 1.2;
   }
 
-  .program li {
-    margin-bottom: 0.2rem;
-    padding-bottom: 0.14rem;
+  .dense {
+    font-size: clamp(0.64rem, 1.55cqh, 0.82rem) !important;
+    line-height: 1.28 !important;
+  }
+
+  .closing figcaption {
+    font-size: clamp(1.35rem, 4.6cqh, 1.95rem);
+  }
+
+  .closing img {
+    max-height: 48cqh;
+  }
+}
+
+@container (max-width: 400px) and (max-height: 540px) {
+  .synopsis p {
+    font-size: clamp(0.9rem, 2.35cqh, 1.05rem);
+    line-height: 1.32;
+  }
+
+  .synopsis p:first-of-type::first-letter {
+    font-size: 2.6em;
+  }
+
+  .thanks p {
+    font-size: clamp(0.64rem, 1.5cqh, 0.76rem);
+    line-height: 1.22;
+  }
+
+  .thanks blockquote p {
+    font-size: clamp(0.78rem, 1.8cqh, 0.96rem);
+  }
+
+  .thanks cite {
+    margin-top: 0.2rem;
+    font-size: 0.55rem;
   }
 
   .program strong {
-    font-size: 0.64rem;
+    font-size: clamp(0.72rem, 1.7cqh, 0.86rem);
+    line-height: 1.15;
   }
 
-  .team div + div {
-    margin-top: 0.32rem;
+  .program span {
+    font-size: clamp(0.78rem, 1.8cqh, 0.95rem);
   }
 
   .team dt {
-    font-size: 0.54rem;
+    font-size: 0.52rem;
+    line-height: 1.2;
   }
 
   .team dd {
-    font-size: 0.98rem;
+    font-size: clamp(0.86rem, 2.05cqh, 1.05rem);
     line-height: 1.08;
   }
 
   .dense {
-    font-size: 0.64rem !important;
-    line-height: 1.28 !important;
+    font-size: clamp(0.56rem, 1.35cqh, 0.68rem) !important;
+    line-height: 1.22 !important;
+  }
+
+  .closing figcaption {
+    font-size: clamp(1.05rem, 3.8cqh, 1.5rem);
+  }
+
+  .closing img {
+    max-height: 44cqh;
+  }
+}
+
+@container (max-width: 400px) and (max-height: 480px) {
+  .synopsis p {
+    font-size: clamp(0.72rem, 2.2cqh, 0.88rem);
+    line-height: 1.28;
+  }
+
+  .synopsis p:first-of-type::first-letter {
+    font-size: 2.45em;
   }
 }
